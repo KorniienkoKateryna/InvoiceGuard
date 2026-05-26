@@ -7,7 +7,10 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    buildCommand: npm run install:all && npm run build
+    # NODE_ENV=production makes `npm install` skip devDependencies, but the
+    # client build needs Vite (a devDependency) — so force-include dev deps
+    # for the client with --include=dev.
+    buildCommand: cd server && npm install && cd ../client && npm install --include=dev && npm run build
     startCommand: npm run start:server
     healthCheckPath: /
     envVars:
