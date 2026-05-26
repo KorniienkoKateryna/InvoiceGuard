@@ -12,6 +12,8 @@
 
 <a href="README.md">🇬🇧 In English</a>
 
+[![CI](https://github.com/KorniienkoKateryna/InvoiceGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/KorniienkoKateryna/InvoiceGuard/actions/workflows/ci.yml)
+
 ![Node.js](https://img.shields.io/badge/Node.js-18-339933?logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express.js-4-000000?logo=express&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
