@@ -1,0 +1,103 @@
+# InvoiceGuard - Docker Compose Configuration
+#
+# Usage:
+#   Development:  docker-compose up --build
+#   Production:   docker-compose -f docker-compose.yml up --build -d
+#   Stop:         docker-compose down
+#   With volumes: docker-compose down -v  (removes database data)
+#
+# Services:
+#   mongo  - MongoDB 7 database (port 27017)
+#   server - Node.js/Express API (port 5000)
+#   client - Vite React SPA (port 3000 dev / nginx 80 prod)
+
+name: invoiceguard
+
+services:
+  # --- MongoDB Database ---
+  mongo:
+    image: mongo:7
+    container_name: invoiceguard-mongo
+    restart: unless-stopped
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    environment:
+      MONGO_INITDB_DATABASE: invoiceguard
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - app-net
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # --- Express.js API Server ---
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: invoiceguard-server
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-5000}:5000"
+    environment:
+      PORT: 5000
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/invoiceguard
+      SESSION_SECRET: ${SESSION_SECRET:-invoiceguard-docker-secret-2026}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - app-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:5000/api/auth/me').then(r=>process.exit(r.status===401?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # --- React Client (Vite build + nginx) ---
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: invoiceguard-client
+    restart: unless-stopped
+    ports:
+      - "${CLIENT_PORT:-3000}:80"
+    depends_on:
+      server:
+        condition: service_healthy
+    networks:
+      - app-net
+
+  # --- Database Seeder (run once) ---
+  seed:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: invoiceguard-seed
+    command: ["node", "seed.js"]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/invoiceguard
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - app-net
+    restart: "no"
+    profiles:
+      - seed
+
+volumes:
+  mongo-data:
+    name: invoiceguard-mongo-data
+
+networks:
+  app-net:
+    name: invoiceguard-network
+    driver: bridge
