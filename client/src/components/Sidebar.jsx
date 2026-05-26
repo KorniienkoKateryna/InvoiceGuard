@@ -21,12 +21,17 @@ function Sidebar({ user, onLogout, isOpen, onClose, theme, onToggleTheme }) {
         />
       )}
 
-      <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
+      <aside
+        className={`sidebar ${isOpen ? 'open' : ''}`}
+        style={{ display: 'flex', flexDirection: 'column' }}
+      >
         <div className="sidebar-header">
           <h2>InvoiceGuard</h2>
           <p>Система обробки рахунків</p>
         </div>
-        <nav>
+
+        {/* Список навігації займає весь вільний простір і прокручується за потреби */}
+        <nav style={{ flex: 1, overflowY: 'auto', minHeight: 0 }}>
           <NavLink to="/" className={({ isActive }) => isActive ? 'active' : ''} onClick={onClose}>
             📊 Дашборд
           </NavLink>
@@ -51,7 +56,9 @@ function Sidebar({ user, onLogout, isOpen, onClose, theme, onToggleTheme }) {
             </NavLink>
           )}
         </nav>
-        <div style={{ position: 'absolute', bottom: 20, left: 0, right: 0, padding: '0 20px' }}>
+
+        {/* Нижній блок: прикріплений донизу, більше не перекриває меню */}
+        <div style={{ marginTop: 'auto', padding: '16px 20px 4px', flexShrink: 0 }}>
           <button className="theme-toggle" onClick={onToggleTheme}>
             {theme === 'dark' ? '☀️ Світла тема' : '🌙 Темна тема'}
           </button>
