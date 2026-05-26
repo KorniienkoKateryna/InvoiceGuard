@@ -63,13 +63,13 @@ function CalendarPage() {
 
   const cellStyle = (d, weekend) => ({
     minHeight: 116, display: 'flex', flexDirection: 'column', overflow: 'hidden',
-    border: '1px solid #cbd5e1', borderRadius: 10, padding: '6px 6px 4px',
-    background: !d ? '#f8fafc' : isToday(d) ? '#eef4ff' : weekend ? '#fbfcfe' : '#ffffff',
-    boxShadow: d ? '0 1px 2px rgba(15,23,42,0.04)' : 'none',
+    border: '1px solid var(--border-color)', borderRadius: 10, padding: '6px 6px 4px',
+    background: !d ? 'var(--bg-table-header)' : isToday(d) ? 'rgba(37,99,235,0.16)' : weekend ? 'var(--bg-table-header)' : 'var(--bg-input)',
+    boxShadow: d ? 'var(--shadow-card)' : 'none',
   });
 
-  const btn = { padding: '8px 14px', borderRadius: 8, border: '1px solid #c7d2e0',
-    background: '#fff', color: '#1e293b', cursor: 'pointer', fontSize: '0.9rem' };
+  const btn = { padding: '8px 14px', borderRadius: 8, border: '1px solid var(--border-input)',
+    background: 'var(--bg-input)', color: 'var(--text-primary)', cursor: 'pointer', fontSize: '0.9rem' };
 
   return (
     <div>

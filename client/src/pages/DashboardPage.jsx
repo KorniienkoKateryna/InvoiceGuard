@@ -266,7 +266,7 @@ function DashboardPage() {
                 <tr>
                   <th style={{ padding: 4, textAlign: 'left' }}></th>
                   {Array.from({ length: 24 }, (_, h) => (
-                    <th key={h} style={{ padding: 2, textAlign: 'center', color: '#999', fontWeight: 400 }}>
+                    <th key={h} style={{ padding: 2, textAlign: 'center', color: 'var(--text-muted)', fontWeight: 400 }}>
                       {h}
                     </th>
                   ))}
@@ -277,7 +277,7 @@ function DashboardPage() {
                   const dayNum = dayIdx + 1; // MongoDB: 1=Sun
                   return (
                     <tr key={day}>
-                      <td style={{ padding: 4, fontWeight: 500, color: '#555' }}>{day}</td>
+                      <td style={{ padding: 4, fontWeight: 500, color: 'var(--text-secondary)' }}>{day}</td>
                       {Array.from({ length: 24 }, (_, h) => {
                         const cell = heatmapData.find(
                           d => d._id.dayOfWeek === dayNum && d._id.hour === h
@@ -286,9 +286,9 @@ function DashboardPage() {
                         const maxCount = Math.max(...heatmapData.map(d => d.count), 1);
                         const intensity = count / maxCount;
                         const bg = count === 0
-                          ? '#f5f5f5'
-                          : `rgba(26, 35, 126, ${0.15 + intensity * 0.85})`;
-                        const color = intensity > 0.5 ? '#fff' : '#333';
+                          ? 'var(--bg-table-header)'
+                          : `rgba(var(--heat-rgb), ${0.18 + intensity * 0.82})`;
+                        const color = intensity > 0.55 ? '#fff' : 'var(--text-primary)';
                         return (
                           <td
                             key={h}

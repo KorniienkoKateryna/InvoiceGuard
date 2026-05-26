@@ -19,6 +19,7 @@
   --border-input: #ddd;
   --shadow-card: 0 2px 8px rgba(0,0,0,0.06);
   --shadow-hover: 0 4px 16px rgba(0,0,0,0.1);
+  --heat-rgb: 26, 35, 126;
 }
 
 [data-theme="dark"] {
@@ -37,6 +38,7 @@
   --border-input: #444;
   --shadow-card: 0 2px 8px rgba(0,0,0,0.3);
   --shadow-hover: 0 4px 16px rgba(0,0,0,0.5);
+  --heat-rgb: 124, 131, 253;
 }
 
 * {
@@ -176,12 +178,12 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 16px 20px;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .table-header h2 {
   font-size: 1.1rem;
-  color: #333;
+  color: var(--text-primary);
 }
 
 table {
@@ -285,7 +287,7 @@ table tr:hover {
   margin-bottom: 6px;
   font-size: 0.9rem;
   font-weight: 500;
-  color: #555;
+  color: var(--text-secondary);
 }
 
 .form-group input,
@@ -464,7 +466,7 @@ table tr:hover {
 .detail-item label {
   display: block;
   font-size: 0.8rem;
-  color: #999;
+  color: var(--text-muted);
   margin-bottom: 4px;
 }
 
@@ -492,7 +494,7 @@ table tr:hover {
 
 .verify-badge.pass { background: #e8f5e9; color: #2e7d32; }
 .verify-badge.fail { background: #fce4ec; color: #c62828; }
-.verify-badge.none { background: #f5f5f5; color: #999; }
+.verify-badge.none { background: #f5f5f5; color: var(--text-muted); }
 
 /* ─── Фільтри ─── */
 .filters-bar {
@@ -518,7 +520,7 @@ table tr:hover {
   justify-content: center;
   align-items: center;
   padding: 60px;
-  color: #999;
+  color: var(--text-muted);
   font-size: 1rem;
 }
 
@@ -547,7 +549,7 @@ table tr:hover {
 .empty-state {
   text-align: center;
   padding: 60px 20px;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .empty-state .icon {
@@ -556,7 +558,7 @@ table tr:hover {
 }
 
 .empty-state h3 {
-  color: #666;
+  color: var(--text-secondary);
   margin-bottom: 8px;
 }
 
@@ -626,7 +628,7 @@ table tr:hover {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f0f2f5;
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
