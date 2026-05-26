@@ -1,0 +1,19 @@
+# Render Blueprint — deploys InvoiceGuard as a single web service.
+# In production the Express server also serves the built React client,
+# so one service runs both the API and the UI.
+services:
+  - type: web
+    name: invoiceguard
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm run start:server
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true   # Render generates a strong random value
+      - key: MONGODB_URI
+        sync: false           # set manually in the dashboard (MongoDB Atlas URI)

@@ -37,6 +37,7 @@ its approval and payment lifecycle.
 - [Project structure](#project-structure)
 - [API overview](#api-overview)
 - [Security](#security)
+- [Deployment](#deployment)
 - [License](#license)
 
 ---
@@ -91,21 +92,15 @@ and stores it with a full audit trail — ready for approval and payment.
 
 A classic three-tier client-server architecture:
 
-```
-+--------------------------------------------------------------+
-|  Presentation  -  React.js SPA (Chart.js, Axios, React Router)|
-+-------------------------------+------------------------------+
-                                | REST API (HTTP / JSON)
-+-------------------------------+------------------------------+
-|  Business logic  -  Node.js / Express.js                      |
-|    * 6 processing modules    * Passport.js auth               |
-|    * security subsystem      * REST API (27 endpoints)        |
-+-------------------------------+------------------------------+
-                                | Mongoose ODM
-+-------------------------------+------------------------------+
-|  Data  -  MongoDB Atlas (users, invoices, vendors, auditLogs) |
-+--------------------------------------------------------------+
-```
+<div align="center">
+  <img src="docs/architecture.png" width="640" alt="Three-tier architecture" />
+</div>
+
+Database model (ER diagram):
+
+<div align="center">
+  <img src="docs/er-diagram.png" width="560" alt="Database model (ER)" />
+</div>
 
 ## Processing pipeline
 
@@ -195,7 +190,7 @@ After seeding, log in with one of the following accounts (login is by e-mail):
 │   │   ├── parser.js       #   requisite extraction
 │   │   ├── classifier.js   #   category / urgency / risk
 │   │   └── deduplicator.js #   duplicate detection
-│   ├── routes/             # REST API routes (27 endpoints, 7 groups)
+│   ├── routes/             # REST API routes (32 endpoints, 7 groups)
 │   ├── utils/              # crypto (AES-256-GCM), logger, permissions
 │   ├── index.js            # server entry point
 │   └── seed.js             # demo data
@@ -211,7 +206,9 @@ After seeding, log in with one of the following accounts (login is by e-mail):
 
 ## API overview
 
-The REST API exposes **27 endpoints** grouped by domain:
+The REST API exposes **32 endpoints** grouped by domain:
+
+> Full endpoint reference with auth and roles: **[docs/API.md](docs/API.md)**.
 
 | Group | Base path | Purpose |
 |-------|-----------|---------|
@@ -232,6 +229,21 @@ The REST API exposes **27 endpoints** grouped by domain:
 - User actions and security events are **logged** (Winston + audit log).
 
 > Configure a strong, unique `SESSION_SECRET` in `server/.env` before any real deployment.
+
+## Deployment
+
+In production the Express server also serves the built React client, so the whole
+app runs as **a single service**. The client calls the API on the same origin, so
+no extra configuration is needed.
+
+**On [Render](https://render.com) (free tier) via Blueprint:**
+
+1. Create a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster and copy its connection string.
+2. On Render choose **New → Blueprint** and select this repository — it reads `render.yaml` automatically.
+3. Set the `MONGODB_URI` environment variable to your Atlas string (`SESSION_SECRET` is generated for you).
+4. Deploy. After the first build, load demo data from the Render shell: `npm run seed`.
+
+**With Docker:** `docker compose up --build` (see `docker-compose.yml`).
 
 ## License
 
