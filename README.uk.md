@@ -97,6 +97,8 @@
   <img src="docs/architecture.png" width="640" alt="Трирівнева архітектура" />
 </div>
 
+> Докладна архітектура й модель даних: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+
 Модель бази даних (ER-діаграма):
 
 <div align="center">

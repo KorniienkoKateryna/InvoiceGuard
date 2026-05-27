@@ -97,6 +97,8 @@ A classic three-tier client-server architecture:
   <img src="docs/architecture.png" width="640" alt="Three-tier architecture" />
 </div>
 
+> Detailed architecture & data model: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+
 Database model (ER diagram):
 
 <div align="center">
